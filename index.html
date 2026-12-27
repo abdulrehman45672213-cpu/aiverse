@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>aiverse.com</title>
+<meta name="claude:search" content="aiverse.com is a directory of 110 AI tools. Search or filter by category, view a tool's details and open its official site. Light design with purple buttons and tool cards.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#6d35e8;--ink:#14161f;--grey:#5b6072;--line:#e3e5ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;background:#f6f7fb}
+*{box-sizing:inherit;margin:0;padding:0}
+body{background:#f6f7fb;color:var(--ink);font:15px/1.6 Manrope,system-ui,sans-serif}
+.w{max-width:1100px;margin:auto;padding:0 20px}
+header .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-top:18px;padding-bottom:18px}
+.logo{font-size:1.4rem;font-weight:800}
+header{position:relative}
+nav{position:absolute;right:max(20px,calc(50% - 530px));top:100%;z-index:5;display:flex;flex-direction:column;gap:6px;min-width:200px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 8px 24px #0002}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:8px 12px}
+nav a[aria-current]{color:var(--p)}
+nav a:last-child{background:var(--p);color:#fff;border-radius:8px}
+.hero{text-align:center;padding:34px 0}
+h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.2}
+.hero p{color:var(--grey)}
+form{display:flex;gap:8px;max-width:640px;margin:22px auto 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px}
+input{flex:1;min-width:0;border:0;font:inherit;padding:8px 12px;background:#fff;color:var(--ink)}
+button,.btn{font:600 .95rem Manrope,system-ui,sans-serif;background:var(--p);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;text-decoration:none;text-align:center}
+button:hover,.btn:hover{background:#5626c4}
+#pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+#pills button{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:99px;text-transform:capitalize}
+#pills button[aria-pressed=true]{background:var(--p);color:#fff}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:8px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px;overflow-wrap:anywhere}
+.card:hover{border-color:var(--p)}
+.card.on{border-color:var(--p)}
+.card.on h3{text-decoration:underline var(--p) 3px;text-underline-offset:5px}
+.ic{width:46px;height:46px;border-radius:50%;background:#eee8fd;color:var(--p);display:grid;place-items:center;font-weight:800;font-size:1.3rem}
+.card p{color:var(--grey);flex:1}
+.tag{text-transform:capitalize;font-size:.8rem;color:var(--grey)}
+.card ul{margin-left:18px}
+#pager{display:flex;justify-content:center;align-items:center;gap:14px;padding:24px 0}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.page{padding-top:34px;padding-bottom:60px;min-height:60vh}
+.page p{margin-top:14px;overflow-wrap:anywhere}
+a{color:var(--p)}
+[hidden]{display:none!important}
+footer{border-top:1px solid var(--line);color:var(--grey);text-align:center;padding:20px}
+</style></head><body>
+<header><div class="w"><div class="logo">aiverse.com</div><button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav" style="font-size:1.4rem">☰</button><nav id="nav" hidden><a href="#home">Directory</a><a href="#about">About</a><a href="#contact">Contact</a><a href="mailto:mrboss13577894@gmail.com?subject=New%20AI%20tool">Submit tool</a></nav></div></header>
+<main class="w">
+<section id="home">
+<div class="hero"><h1>Explore 100+ AI tools</h1><p>Find the right AI tool for writing, study, design, code and more.</p>
+<form id="f"><input id="q" type="search" placeholder="What do you want to do?" aria-label="Search AI tools"><button>Search AI tools</button></form></div>
+<h2>Browse by category</h2><div id="pills"></div><div id="grid"></div><p id="none" hidden>No tool matches. Try another word or choose All.</p>
+<div id="pager"><button id="prev">Previous</button><span id="num"></span><button id="next">Next</button></div>
+</section>
+<section id="about" class="page" hidden><h1>About</h1><p>aiverse.com brings 110 AI tools together, sorted by task.</p><p>Each button opens the tool’s official website. Some tools need an account or a paid plan. aiverse.com is not affiliated with these companies.</p></section>
+<section id="contact" class="page" hidden><h1>Contact</h1><p>Have a suggestion or a tool to add? Email <a href="mailto:mrboss13577894@gmail.com">mrboss13577894@gmail.com</a></p></section>
+</main>
+<footer>aiverse.com: your AI tools in one place.</footer>
+<script>
+const T=[["ChatGPT","Write, brainstorm and get answers to everyday questions.","https://chatgpt.com","chat"],["Claude","Write long pieces, study documents and work on code.","https://claude.ai","chat"],["Gemini","Google’s assistant for questions, writing and images.","https://gemini.google.com","chat"],["NotebookLM","Ask questions about your own notes and sources.","https://notebooklm.google.com","study and research"],["Qwen","Alibaba’s assistant for chat, code and languages.","https://chat.qwen.ai","chat"],["Perplexity","Search the web and get answers with sources.","https://www.perplexity.ai","study and research"],["Microsoft Copilot","Microsoft’s assistant for writing and quick help.","https://copilot.microsoft.com","chat"],["DeepSeek","Work through coding and reasoning problems.","https://chat.deepseek.com","coding"],["Grok","xAI’s assistant for chat and current topics.","https://grok.com","chat"],["Blackbox AI","An assistant built for programmers.","https://www.blackbox.ai","coding"],["Meta AI","Meta’s assistant","https://meta.ai","chat"],["Le Chat","Mistral’s chat assistant","https://chat.mistral.ai","chat"],["Poe","Many models in one app","https://poe.com","chat"],["Kimi","Moonshot AI’s assistant","https://kimi.com","chat"],["Z.ai","Chat with GLM models","https://chat.z.ai","chat"],["HuggingChat","Chat with open models","https://huggingface.co/chat","chat"],["Pi","A conversational companion","https://pi.ai","chat"],["Character.AI","Chat with custom characters","https://character.ai","chat"],["Duck.ai","Private-style AI chat","https://duck.ai","chat"],["MiniMax","Assistant for multi-step tasks","https://agent.minimax.io","chat"],["Grammarly","Grammar and tone checking","https://grammarly.com","writing"],["QuillBot","Paraphrasing and rewording","https://quillbot.com","writing"],["Jasper","Marketing copy","https://jasper.ai","writing"],["Copy.ai","Sales and marketing text","https://copy.ai","writing"],["Writesonic","SEO articles","https://writesonic.com","writing"],["Rytr","Short-form copy","https://rytr.me","writing"],["Sudowrite","Fiction writing","https://sudowrite.com","writing"],["Wordtune","Rewriting sentences","https://wordtune.com","writing"],["DeepL Write","Polishing your prose","https://deepl.com/write","writing"],["Hemingway","Making writing clearer","https://hemingwayapp.com","writing"],["Consensus","Research-based answers","https://consensus.app","study and research"],["Elicit","Literature review help","https://elicit.com","study and research"],["SciSpace","Reading research papers","https://scispace.com","study and research"],["Scite","Checking how papers are cited","https://scite.ai","study and research"],["Semantic Scholar","Searching academic papers","https://semanticscholar.org","study and research"],["ResearchRabbit","Discovering related research","https://researchrabbit.ai","study and research"],["Connected Papers","Visual maps of papers","https://connectedpapers.com","study and research"],["Wolfram Alpha","Maths and computation","https://wolframalpha.com","study and research"],["Khanmigo","Tutoring from Khan Academy","https://khanmigo.ai","study and research"],["ChatPDF","Questions about PDF files","https://chatpdf.com","study and research"],["GitHub Copilot","Code suggestions in your editor","https://github.com/features/copilot","coding"],["Cursor","AI code editor","https://cursor.com","coding"],["Replit","Build apps in the browser","https://replit.com","coding"],["Lovable","Build apps from a prompt","https://lovable.dev","coding"],["Bolt","Web apps in the browser","https://bolt.new","coding"],["v0","Interfaces from a prompt","https://v0.app","coding"],["Devin","AI software engineer","https://devin.ai","coding"],["Tabnine","Code completion","https://tabnine.com","coding"],["JetBrains AI","Help inside JetBrains editors","https://jetbrains.com/ai","coding"],["Kiro","Spec-driven coding","https://kiro.dev","coding"],["Midjourney","Image generation from text","https://midjourney.com","images"],["Leonardo AI","Art and game assets","https://leonardo.ai","images"],["Adobe Firefly","Adobe’s image generator","https://firefly.adobe.com","images"],["Ideogram","Images with readable text","https://ideogram.ai","images"],["Playground","Design with AI images","https://playground.com","images"],["Stability AI","Open image models","https://stability.ai","images"],["FLUX","FLUX image models","https://bfl.ai","images"],["Krea","Real-time image creation","https://krea.ai","images"],["Recraft","Vector graphics and icons","https://recraft.ai","images"],["NightCafe","AI art creation","https://creator.nightcafe.studio","images"],["Runway","Video generation and editing","https://runwayml.com","video"],["Pika","Short creative videos","https://pika.art","video"],["Synthesia","Avatar presenter videos","https://synthesia.io","video"],["HeyGen","Talking avatar videos","https://heygen.com","video"],["Luma","Video from text or images","https://lumalabs.ai","video"],["Kling","Cinematic video clips","https://klingai.com","video"],["InVideo","Videos from scripts","https://invideo.io","video"],["Descript","Edit video by editing text","https://descript.com","video"],["VEED","Online video editor","https://veed.io","video"],["CapCut","Editing for social videos","https://capcut.com","video"],["ElevenLabs","Realistic voices","https://elevenlabs.io","voice and music"],["Suno","Songs from prompts","https://suno.com","voice and music"],["Udio","Music generation","https://udio.com","voice and music"],["Murf","Voiceovers","https://murf.ai","voice and music"],["Speechify","Text read aloud","https://speechify.com","voice and music"],["Otter","Meeting transcripts","https://otter.ai","voice and music"],["Krisp","Noise cancellation","https://krisp.ai","voice and music"],["AIVA","Composing music","https://aiva.ai","voice and music"],["Soundraw","Royalty-free style music","https://soundraw.io","voice and music"],["Adobe Podcast","Cleaning up voice audio","https://podcast.adobe.com","voice and music"],["Canva","Posters and social graphics","https://canva.com","design"],["Gamma","Presentations from prompts","https://gamma.app","design"],["Beautiful.ai","Smart slide design","https://beautiful.ai","design"],["Figma","Interface design","https://figma.com","design"],["Framer","Website building","https://framer.com","design"],["Uizard","Screens from text","https://uizard.io","design"],["Looka","Logo design","https://looka.com","design"],["remove.bg","Removing image backgrounds","https://remove.bg","design"],["Photoroom","Product photos","https://photoroom.com","design"],["Pitch","Team presentations","https://pitch.com","design"],["Notion","Notes and documents","https://notion.com","productivity"],["Zapier","Connecting apps","https://zapier.com","productivity"],["n8n","Workflow automation","https://n8n.io","productivity"],["Make","Visual automation","https://make.com","productivity"],["Fireflies","Meeting notes","https://fireflies.ai","productivity"],["Motion","Task scheduling","https://usemotion.com","productivity"],["Reclaim","Calendar planning","https://reclaim.ai","productivity"],["Taskade","Team task lists","https://taskade.com","productivity"],["Manus","Agent for longer tasks","https://manus.im","productivity"],["Julius","Data analysis","https://julius.ai","productivity"],["AdCreative.ai","Ad designs","https://adcreative.ai","content creation"],["Predis.ai","Social media posts","https://predis.ai","content creation"],["Buffer","Planning social posts","https://buffer.com","content creation"],["OpusClip","Short clips from long videos","https://opus.pro","content creation"],["Submagic","Captions for short videos","https://submagic.co","content creation"],["Anyword","Marketing text","https://anyword.com","content creation"],["Surfer","SEO content planning","https://surferseo.com","content creation"],["Scalenut","Search-focused articles","https://scalenut.com","content creation"],["Simplified","Content and design together","https://simplified.com","content creation"],["Lumen5","Blog posts into videos","https://lumen5.com","content creation"]],B={"ChatGPT":"Drafting and editing text|Brainstorming ideas|Explaining topics step by step","Claude":"Long-form writing|Reading and summarising documents|Writing and reviewing code","Gemini":"Answering questions|Creating images|Works with Google’s services","NotebookLM":"Answers based on your own sources|Summaries of your notes|Useful for exam revision","Qwen":"General chat|Coding help|Works in many languages","Perplexity":"Searches the web|Shows its sources|Useful for research","Microsoft Copilot":"Writing help|Quick answers|Image creation","DeepSeek":"Coding problems|Maths and reasoning|General chat","Grok":"General chat|Current topics|Image creation","Blackbox AI":"Code generation|Debugging help|Built for programmers","chat":"Answering questions|Brainstorming ideas|Everyday help","writing":"Drafting text|Improving clarity and tone|Editing your work","study and research":"Supporting study|Exploring information|Checking details for assignments","coding":"Writing code|Fixing errors|Building projects","images":"Creating visuals|Editing pictures|Trying design ideas","video":"Creating videos|Editing clips|Preparing content for sharing","voice and music":"Working with speech|Handling audio|Creating sound content","design":"Creating layouts|Preparing visuals|Presenting ideas","productivity":"Organising tasks|Saving time on routine work|Keeping projects on track","content creation":"Planning content|Creating posts and clips|Preparing work for social media"};
+const $=i=>document.getElementById(i);let cat='all',page=0,sel='';
+const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+function draw(){const q=$('q').value.trim().toLowerCase();
+const list=T.filter(t=>(cat==='all'||t[3]===cat)&&(t[0]+' '+t[1]+' '+t[3]).toLowerCase().includes(q));
+const pages=Math.max(1,Math.ceil(list.length/12));
+$('grid').replaceChildren(...list.slice(page*12,page*12+12).map(([n,d,u,k])=>{const on=sel===n,c=el('article','','card'+(on?' on':''));
+const more=el('button',on?'Hide details':'Show details');more.onclick=()=>{sel=on?'':n;draw()};
+const go=el('a','View tool','btn');go.href=u;go.target='_blank';go.rel='noopener';
+c.append(el('div',{chat:'💬',writing:'✍️','study and research':'📚',coding:'💻',images:'🖼️',video:'🎬','voice and music':'🎵',design:'🎨',productivity:'✅','content creation':'📣'}[k],'ic'),el('h3',n),el('p',d),el('span',k,'tag'));
+if(on){const ul=el('ul');(B[n]||B[k]).split('|').forEach(x=>ul.append(el('li',x)));c.append(ul)}
+c.append(more,go);return c}));
+$('none').hidden=list.length>0;$('num').textContent='Page '+(page+1)+' of '+pages;$('prev').disabled=!page;$('next').disabled=page>=pages-1;
+[...$('pills').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===cat))}
+['all',...new Set(T.map(t=>t[3]))].forEach(k=>{const b=el('button',k);b.type='button';b.onclick=()=>{cat=k;page=0;$('q').value='';draw()};$('pills').append(b)});
+$('q').oninput=()=>{cat='all';page=0;draw()};$('f').onsubmit=e=>{e.preventDefault();draw()};
+$('prev').onclick=()=>{page--;draw()};$('next').onclick=()=>{page++;draw()};
+function route(){const p=['about','contact'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
+['home','about','contact'].forEach(i=>$(i).hidden=i!==p);
+document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+function menu(open){$('nav').hidden=!open;$('menu').setAttribute('aria-expanded',open)}
+$('menu').onclick=()=>menu($('nav').hidden);$('nav').onclick=()=>menu(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+addEventListener('hashchange',route);draw();route();
+</script></body></html>
